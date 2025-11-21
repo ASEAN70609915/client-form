@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <!-- 禁止快取設定 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>客戶資料建檔</title>
+    <style>
+        /* --- 視覺風格 --- */
+        body { font-family: "Microsoft JhengHei", "Heiti TC", sans-serif; background-color: #F9F9F7; margin: 0; padding: 15px; color: #4A4A4A; line-height: 1.6; }
+        .container { max-width: 700px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 25px rgba(141, 123, 104, 0.1); border-top: 8px solid #8D7B68; }
+        .header { background-color: #fff; padding: 30px 20px; text-align: center; border-bottom: 1px solid #eee; }
+        .header h1 { margin: 0; font-size: 26px; color: #8D7B68; }
+        .header p { margin: 10px 0 0; font-size: 16px; color: #D84315; font-weight: bold; }
+        .section-header { padding: 15px 25px; font-size: 20px; font-weight: bold; display: flex; align-items: center; }
+        .section-applicant { background-color: #EFEBE9; color: #5D4037; }
+        .section-patient { background-color: #ECEFF1; color: #455A64; }
+        .section-note { background-color: #F5F5F5; color: #616161; }
+        .form-content { padding: 25px; }
+        .input-group { margin-bottom: 28px; }
+        label { display: block; font-size: 19px; font-weight: bold; margin-bottom: 10px; color: #555; }
+        .note-text { font-size: 15px; color: #8D7B68; font-weight: normal; }
+        .required { color: #D84315; font-size: 16px; margin-left: 5px; }
+        input[type="text"], input[type="tel"], input[type="date"], textarea { width: 100%; padding: 16px; font-size: 18px; border: 2px solid #E0E0E0; border-radius: 8px; background-color: #FCFCFB; box-sizing: border-box; color: #333; -webkit-appearance: none; }
+        input:focus, textarea:focus { outline: none; border-color: #8D7B68; background-color: #fff; }
+        .radio-group { display: flex; gap: 15px; }
+        .radio-btn { flex: 1; position: relative; }
+        .radio-btn input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+        .radio-face { display: block; padding: 15px; background: #fff; border: 2px solid #E0E0E0; border-radius: 8px; text-align: center; font-size: 18px; font-weight: bold; color: #888; }
+        .radio-btn input:checked + .radio-face { background-color: #EFEBE9; border-color: #8D7B68; color: #5D4037; }
+        .btn-submit { width: 100%; padding: 20px; background-color: #6B8E9C; color: white; font-size: 22px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; margin-top: 10px; transition: background 0.3s; }
+        .btn-submit:active { transform: scale(0.98); background-color: #54707b; }
+        .btn-submit.loading { background-color: #999; cursor: not-allowed; }
+        #success-page { display: none; text-align: center; padding: 60px 20px; }
+        .success-circle { width: 90px; height: 90px; background: #8D7B68; color: white; font-size: 50px; line-height: 90px; border-radius: 50%; margin: 0 auto 25px; }
+        .btn-reload { margin-top: 30px; padding: 15px 40px; background-color: #90A4AE; color: white; border-radius: 50px; border: none; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="form-wrapper">
+        <div class="header">
+            <h1>資料建檔表</h1>
+            <p>※ 請完整填寫以下必填欄位</p>
+        </div>
+
+        <form id="myForm"
+              action="https://docs.google.com/forms/d/e/1FAIpQLScQEFAg0-TuQXM8Lf2tUkpufN6oIW7j6TdCo5K1uRmJpS-GoA/formResponse"
+              method="POST"
+              target="hidden_iframe"
+              onsubmit="setSubmitted(this)">
+
+            <!-- 1. 申請人 -->
+            <div class="section-header section-applicant">
+                <span>👤</span> &nbsp;1. 申請人資料
+            </div>
+            <div class="form-content">
+                
+                <div class="input-group">
+                    <label>是否第一次聘任外籍看護？ <span class="required">(必選)</span></label>
+                    <div class="radio-group">
+                        <div class="radio-btn">
+                            <input type="radio" name="entry.1509449025" value="是(第一次)" required>
+                            <div class="radio-face">是 (第一次)</div>
+                        </div>
+                        <div class="radio-btn">
+                            <!-- 
+                                ★ 修正重點：將 value 改為 "否(非第一次)"
+                                確保與 Google 表單選項完全一致
+                            -->
+                            <input type="radio" name="entry.1509449025" value="否(非第一次)">
+                            <div class="radio-face">否 (非第一次)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>申請人姓名 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.554934328" placeholder="請輸入姓名" required>
+                </div>
+
+                <div class="input-group">
+                    <label>出生日期 <span class="note-text">(年/月/日)</span> <span class="required">(必填)</span></label>
+                    <input type="date" name="entry.672000098" required>
+                </div>
+
+                <div class="input-group">
+                    <label>身分證字號 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.1134122029" placeholder="英文需大寫" required>
+                </div>
+
+                <div class="input-group">
+                    <label>聯絡電話/手機 <span class="required">(必填)</span></label>
+                    <input type="tel" name="entry.1818455472" placeholder="09xx-xxx-xxx" required>
+                </div>
+
+                <div class="input-group">
+                    <label>申請人「戶籍」地址 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.210209957" placeholder="請依照身分證填寫" required>
+                </div>
+
+                <div class="input-group">
+                    <label>申請人「帳單」地址 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.581362860" placeholder="帳單寄送地址" required>
+                </div>
+            </div>
+
+            <!-- 2. 被照顧人 -->
+            <div class="section-header section-patient">
+                <span>👴</span> &nbsp;2. 被照顧人資料
+            </div>
+            <div class="form-content">
+                <div class="input-group">
+                    <label>被照顧人姓名 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.349905211" required>
+                </div>
+
+                <div class="input-group">
+                    <label>被照顧人出生日期 <span class="required">(必填)</span></label>
+                    <input type="date" name="entry.143627725" required>
+                </div>
+
+                <div class="input-group">
+                    <label>被照顧人身分證字號 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.2004106384" required>
+                </div>
+
+                <div class="input-group">
+                    <label>被照顧人「戶籍」地址 <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.129039536" required>
+                </div>
+
+                <div class="input-group">
+                    <label>移工實際工作地址 (病人現居地) <span class="required">(必填)</span></label>
+                    <input type="text" name="entry.688161251" placeholder="請填寫實際服務地址" required>
+                </div>
+            </div>
+
+            <!-- 3. 備註 -->
+            <div class="section-header section-note">
+                <span>📝</span> &nbsp;3. 其他備註
+            </div>
+            <div class="form-content">
+                <div class="input-group">
+                    <label>備註事項 <span class="required">(必填)</span></label>
+                    <textarea name="entry.1728657766" rows="4" placeholder="若無特殊事項請填「無」" required></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">確認儲存資料</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 成功畫面 -->
+    <div id="success-page">
+        <div class="success-circle">✓</div>
+        <h2 style="color:#8D7B68;">資料已儲存成功！</h2>
+        <p style="font-size:18px; color:#666;">資料已同步傳送至雲端。</p>
+        <button class="btn-reload" onclick="resetForm()">輸入下一筆</button>
+    </div>
+</div>
+
+<iframe id="hidden_iframe" name="hidden_iframe" style="width:0; height:0; border:0; position:absolute;"></iframe>
+
+<script>
+    var submitted = false;
+    function setSubmitted(form) {
+        submitted = true;
+        var btn = document.getElementById('submitBtn');
+        btn.innerHTML = "資料傳送中...";
+        btn.classList.add('loading');
+        setTimeout(function() { showSuccess(); }, 1500);
+    }
+    var iframe = document.getElementById('hidden_iframe');
+    iframe.onload = function() { if (submitted) { showSuccess(); } };
+    function showSuccess() {
+        document.getElementById('form-wrapper').style.display = 'none';
+        document.getElementById('success-page').style.display = 'block';
+        window.scrollTo(0,0);
+    }
+    function resetForm() {
+        document.getElementById("myForm").reset();
+        var btn = document.getElementById('submitBtn');
+        btn.innerHTML = "確認儲存資料";
+        btn.classList.remove('loading');
+        document.getElementById('hidden_iframe').src = "about:blank";
+        document.getElementById('success-page').style.display = 'none';
+        document.getElementById('form-wrapper').style.display = 'block';
+        submitted = false;
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
